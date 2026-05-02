@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kotoba Tower - Pixel RPG</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Kotoba Tower</p>
+          <h1>言葉の塔</h1>
+        </div>
+        <div class="top-actions">
+          <button id="musicBtn" type="button">BGM OFF</button>
+          <button id="newRunBtn" type="button">新塔</button>
+        </div>
+      </header>
+
+      <section class="layout">
+        <aside class="panel tower-panel">
+          <div class="panel-title">
+            <span>塔楼迷宫</span>
+            <strong id="floorLabel">Floor 1</strong>
+          </div>
+          <div id="towerMap" class="tower-map"></div>
+          <div class="legend">
+            <span><i class="dot current"></i>当前位置</span>
+            <span><i class="dot clear"></i>已通过</span>
+            <span><i class="dot locked"></i>未知房间</span>
+          </div>
+        </aside>
+
+        <section class="panel battle-panel">
+          <div class="scene" id="scene">
+            <div class="scan"></div>
+            <div class="hero" id="heroSprite">
+              <span class="hero-head"></span>
+              <span class="hero-body"></span>
+              <span class="hero-sword"></span>
+              <span class="hero-cape"></span>
+            </div>
+            <div class="enemy" id="enemySprite">
+              <span class="enemy-core"></span>
+              <span class="enemy-aura"></span>
+              <span class="enemy-horn left"></span>
+              <span class="enemy-horn right"></span>
+              <span class="enemy-wing left"></span>
+              <span class="enemy-wing right"></span>
+              <span class="enemy-tail"></span>
+              <span class="enemy-eye left"></span>
+              <span class="enemy-eye right"></span>
+            </div>
+            <div class="scene-pop" id="scenePop">START</div>
+          </div>
+
+          <div class="bars">
+            <div>
+              <div class="bar-head"><span id="heroName">主角</span><strong id="heroHpText">120/120</strong></div>
+              <div class="bar hp"><span id="heroHpBar"></span></div>
+            </div>
+            <div>
+              <div class="bar-head"><span id="enemyName">探索中</span><strong id="enemyHpText">-</strong></div>
+              <div class="bar enemy-bar"><span id="enemyHpBar"></span></div>
+            </div>
+          </div>
+
+          <div class="combat-card">
+            <div class="status-line">
+              <span id="roomType">选择相邻房间开始爬塔</span>
+              <strong id="timerText">0.0s</strong>
+            </div>
+            <div class="question">
+              <span id="questionHint">题目会出现在这里</span>
+              <strong id="questionText">READY</strong>
+            </div>
+            <div id="choices" class="choices"></div>
+            <div class="skillbar">
+              <button type="button" data-action="potion">药水</button>
+              <button type="button" data-action="ration">干粮</button>
+              <button type="button" data-action="focus">专注</button>
+              <button type="button" data-action="bomb">爆裂符</button>
+            </div>
+            <p id="log" class="log">爬塔规则：房间会出现怪物、宝箱、随机事件、小 Boss 或专门副本。</p>
+          </div>
+        </section>
+
+        <aside class="panel side-panel">
+          <div class="panel-title">
+            <span>角色构筑</span>
+            <strong id="levelText">Lv.1</strong>
+          </div>
+          <div id="classPanel" class="class-panel"></div>
+          <div class="stats" id="stats"></div>
+          <div class="panel-title small">
+            <span>装备</span>
+            <strong id="powerText">ATK 14</strong>
+          </div>
+          <div id="equipment" class="equipment"></div>
+          <div class="panel-title small">
+            <span>背包</span>
+            <strong id="bagText">0</strong>
+          </div>
+          <div id="bag" class="bag"></div>
+          <div class="panel-title small">
+            <span>AI 导演</span>
+            <strong id="aiMood">观察中</strong>
+          </div>
+          <div id="aiReport" class="ai-report"></div>
+          <div class="panel-title small">
+            <span>怪物图鉴</span>
+            <strong id="bestiaryCount">0/0</strong>
+          </div>
+          <div id="bestiary" class="bestiary"></div>
+          <div class="panel-title small">
+            <span>今日总结</span>
+            <strong id="mistakeCount">0</strong>
+          </div>
+          <div id="review" class="review"></div>
+        </aside>
+      </section>
+    </main>
+    <script src="./game.js"></script>
+  </body>
+</html>
